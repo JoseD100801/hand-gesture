@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.toast
+.cache/
+media/
+profiles/.cache/
+hand_landmarker.task
+
+
+# IDEs
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Node / Frontend
+web/node_modules/
+web/.next/
+web/out/
+web/build/
+
+# Entornos y Secretos
+web/.env.local
+web/.env.development.local
+web/.env.test.local
+web/.env.production.local
+.env
+.env.local
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Google Drive Backup
+backup_google_drive/
+

@@ -1,0 +1,17 @@
+# Dependencias críticas de GestureOS
+
+# Engine de Visión y Tracking
+mediapipe>=0.10.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+
+# Comunicación y Control
+python-osc>=1.8.0
+screeninfo>=0.8.1
+
+# Interfaz Gráfica (v4.0)
+PyQt6>=6.5.0
+
+# Conversión de Documentos
+PyMuPDF>=1.22.0  # Para la librería fitz
+pywin32>=306; sys_platform == 'win32' # API COM nativa de Windows para PowerPoint/Word

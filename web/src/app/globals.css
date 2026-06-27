@@ -1,0 +1,375 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* ── Design Tokens ──────────────────────────────────────────────────────────── */
+:root {
+  /* Colors */
+  --c-bg:           #080a12;
+  --c-bg-2:         #0d1120;
+  --c-bg-3:         #131826;
+  --c-border:       rgba(255,255,255,0.07);
+  --c-border-hover: rgba(255,255,255,0.14);
+
+  --c-primary:      #6366f1;
+  --c-primary-glow: rgba(99,102,241,0.35);
+  --c-accent:       #22d3ee;
+  --c-accent-glow:  rgba(34,211,238,0.25);
+  --c-green:        #10b981;
+  --c-wa:           #25d366;
+  --c-wa-dark:      #128c7e;
+
+  --c-text:         #f0f2ff;
+  --c-text-2:       #9098b8;
+  --c-text-3:       #5a6380;
+
+  /* Gradients */
+  --g-hero:    linear-gradient(135deg, #080a12 0%, #0d1120 50%, #0a0d1a 100%);
+  --g-primary: linear-gradient(135deg, #6366f1, #8b5cf6);
+  --g-accent:  linear-gradient(135deg, #06b6d4, #22d3ee);
+  --g-wa:      linear-gradient(135deg, #25d366, #128c7e);
+  --g-card:    linear-gradient(145deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+
+  /* Spacing & Radius */
+  --r-sm:   8px;
+  --r-md:   14px;
+  --r-lg:   20px;
+  --r-xl:   28px;
+  --r-full: 9999px;
+
+  /* Shadows */
+  --s-primary: 0 0 40px var(--c-primary-glow);
+  --s-wa:      0 0 30px rgba(37,211,102,0.3);
+  --s-card:    0 4px 32px rgba(0,0,0,0.5);
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--c-primary);
+  color: #fff;
+}
+
+/* ── Typography ─────────────────────────────────────────────────────────────── */
+.font-display { font-family: 'Space Grotesk', sans-serif; }
+
+.text-gradient-primary {
+  background: var(--g-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-accent {
+  background: var(--g-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glass Card ─────────────────────────────────────────────────────────────── */
+.glass {
+  background: var(--g-card);
+  border: 1px solid var(--c-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-hover {
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+.glass-hover:hover {
+  border-color: var(--c-border-hover);
+  box-shadow: var(--s-card);
+  transform: translateY(-2px);
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: var(--r-full);
+  padding: 11px 26px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  border: none;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.08);
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+.btn:hover::after { opacity: 1; }
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: var(--g-primary);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(99,102,241,0.4);
+}
+.btn-primary:hover {
+  box-shadow: 0 6px 28px rgba(99,102,241,0.55);
+  transform: translateY(-1px);
+}
+
+.btn-wa {
+  background: var(--g-wa);
+  color: #fff;
+  box-shadow: var(--s-wa);
+  font-size: 1rem;
+  padding: 14px 32px;
+}
+.btn-wa:hover {
+  box-shadow: 0 8px 36px rgba(37,211,102,0.45);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--c-text);
+  border: 1px solid var(--c-border-hover);
+}
+.btn-outline:hover {
+  border-color: var(--c-primary);
+  color: var(--c-primary);
+}
+
+.btn-ghost {
+  background: rgba(255,255,255,0.05);
+  color: var(--c-text-2);
+  border-radius: var(--r-md);
+}
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.10);
+  color: var(--c-text);
+}
+
+/* ── Grid & Layout ──────────────────────────────────────────────────────────── */
+.container-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── Glow Effects ───────────────────────────────────────────────────────────── */
+.glow-primary {
+  box-shadow: 0 0 60px var(--c-primary-glow);
+}
+.glow-accent {
+  box-shadow: 0 0 60px var(--c-accent-glow);
+}
+
+/* ── Animated gradient background (hero) ────────────────────────────────────── */
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.hero-bg {
+  background: linear-gradient(
+    -45deg,
+    #080a12, #0d1225, #080f20, #0a0d1a
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+}
+
+/* ── Floating particles (CSS-only) ─────────────────────────────────────────── */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: float linear infinite;
+}
+
+@keyframes float {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+  100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+}
+
+/* ── Pulse ring (WhatsApp button) ───────────────────────────────────────────── */
+.pulse-ring {
+  position: relative;
+}
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  background: var(--c-wa);
+  opacity: 0.25;
+  animation: pulseRing 2s ease-out infinite;
+}
+@keyframes pulseRing {
+  0%   { transform: scale(1);   opacity: 0.25; }
+  100% { transform: scale(1.2); opacity: 0; }
+}
+
+/* ── Plan card ──────────────────────────────────────────────────────────────── */
+.plan-card {
+  position: relative;
+  border-radius: var(--r-xl);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: all 0.3s ease;
+}
+
+.plan-card.popular {
+  border-color: var(--c-primary) !important;
+  box-shadow: 0 0 0 1px var(--c-primary), var(--s-primary);
+}
+
+.plan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--s-card);
+}
+
+/* ── Feature check list ─────────────────────────────────────────────────────── */
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--c-text-2);
+}
+
+.feature-list li .check {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(16,185,129,0.15);
+  color: var(--c-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 11px;
+}
+
+/* ── Navbar ─────────────────────────────────────────────────────────────────── */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+  background: rgba(8,10,18,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--c-border);
+}
+
+/* ── WhatsApp floating button ───────────────────────────────────────────────── */
+.wa-fab {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 99;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--g-wa);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--s-wa), 0 4px 20px rgba(0,0,0,0.4);
+  transition: transform 0.22s, box-shadow 0.22s;
+  text-decoration: none;
+  color: white;
+}
+
+.wa-fab:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 40px rgba(37,211,102,0.5), 0 4px 20px rgba(0,0,0,0.4);
+}
+
+/* ── Status badge ───────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--r-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge-pending   { background: rgba(245,158,11,0.12);  color: #f59e0b; }
+.badge-active    { background: rgba(16,185,129,0.12);  color: #10b981; }
+.badge-expired   { background: rgba(239,68,68,0.12);   color: #ef4444; }
+.badge-cancelled { background: rgba(100,100,120,0.15); color: #9098b8; }
+
+/* ── Input ──────────────────────────────────────────────────────────────────── */
+.input {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  padding: 11px 16px;
+  color: var(--c-text);
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+.input:focus {
+  border-color: var(--c-primary);
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+}
+.input::placeholder { color: var(--c-text-3); }
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track  { background: var(--c-bg); }
+::-webkit-scrollbar-thumb  { background: var(--c-bg-3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--c-text-3); }
+
+/* ── Responsive ─────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .container-page { padding: 0 16px; }
+  .plan-card { padding: 24px; }
+  .btn-wa { font-size: 0.9rem; padding: 12px 24px; }
+}
